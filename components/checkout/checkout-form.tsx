@@ -164,8 +164,8 @@ export function CheckoutForm() {
               <div className="mt-4 max-h-64 space-y-3 overflow-y-auto">
                 {items.map((item) => (
                   <div key={item.product.id} className="flex gap-3">
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-border">
-                      <Image src={item.product.images[0]} alt={item.product.name} fill className="object-cover" sizes="56px" />
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-border bg-ivory">
+                      <Image src={item.product.images[0]} alt={item.product.name} fill className="object-contain p-0.5" sizes="56px" />
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-medium line-clamp-1">{item.product.name}</p>

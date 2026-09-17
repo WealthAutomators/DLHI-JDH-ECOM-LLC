@@ -48,7 +48,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         transition={{ duration: 0.4 }}
         whileHover={{ y: -4 }}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+        <div className="relative aspect-[4/5] overflow-hidden bg-ivory">
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.images[0]}
@@ -87,11 +87,11 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             </Badge>
           )}
 
-          <div className="absolute right-3 top-3 flex flex-col gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100">
+          <div className="absolute right-3 top-3 flex flex-col gap-2 opacity-100 transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100">
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-full bg-card/90 shadow-none"
               onClick={() => toggleWishlist(product.id)}
               aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
             >
@@ -100,7 +100,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-full bg-card/90 shadow-none"
               onClick={() => setQuickViewOpen(true)}
               aria-label="Quick view"
             >
@@ -131,7 +131,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
 
         <div className="mt-4 flex flex-1 flex-col gap-1.5">
           <Link href={`/product/${product.slug}`}>
-            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-primary line-clamp-2">
+            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-foreground/70 line-clamp-2">
               {product.name}
             </h3>
           </Link>
@@ -140,7 +140,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
           <div className="mt-auto flex items-center gap-2">
             {hasDiscount ? (
               <>
-                <span className="text-sm font-semibold text-accent">{formatPrice(product.salePrice!)}</span>
+                <span className="text-sm font-semibold text-foreground">{formatPrice(product.salePrice!)}</span>
                 <span className="text-sm text-muted-foreground line-through">{formatPrice(product.price)}</span>
               </>
             ) : (

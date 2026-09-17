@@ -1,28 +1,29 @@
 "use client";
 
-import { useCallback, useState } from "react";
-
-function readStoredValue<T>(key: string, initialValue: T): T {
-  if (typeof window === "undefined") return initialValue;
-
-  try {
-    const item = window.localStorage.getItem(key);
-    return item ? (JSON.parse(item) as T) : initialValue;
-  } catch {
-    return initialValue;
-  }
-}
+import { useCallback, useEffect, useState } from "react";
 
 export function useLocalStorage<T>(key: string, initialValue: T) {
-  const [storedValue, setStoredValue] = useState<T>(() => readStoredValue(key, initialValue));
-  const isHydrated = true;
+  const [storedValue, setStoredValue] = useState<T>(initialValue);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const item = window.localStorage.getItem(key);
+      if (item) setStoredValue(JSON.parse(item) as T);
+    } catch {
+      // Keep the initial value if storage is unavailable or malformed.
+    }
+    setIsHydrated(true);
+  }, [key]);
 
   const setValue = useCallback(
     (value: T | ((val: T) => T)) => {
       setStoredValue((prev) => {
         const valueToStore = value instanceof Function ? value(prev) : value;
-        if (typeof window !== "undefined") {
+        try {
           window.localStorage.setItem(key, JSON.stringify(valueToStore));
+        } catch {
+          // Ignore write failures (private mode, quota, etc.).
         }
         return valueToStore;
       });

@@ -57,8 +57,8 @@ export function CartPageContent() {
             {items.map((item) => (
               <div key={item.product.id} className="grid grid-cols-1 gap-4 border-b border-border p-4 last:border-0 md:grid-cols-12 md:items-center">
                 <div className="flex gap-4 md:col-span-6">
-                  <Link href={`/product/${item.product.slug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border">
-                    <Image src={item.product.images[0]} alt={item.product.name} fill className="object-cover" sizes="80px" />
+                  <Link href={`/product/${item.product.slug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md border border-border bg-ivory">
+                    <Image src={item.product.images[0]} alt={item.product.name} fill className="object-contain p-1" sizes="80px" />
                   </Link>
                   <div>
                     <Link href={`/product/${item.product.slug}`} className="text-sm font-medium hover:text-primary">

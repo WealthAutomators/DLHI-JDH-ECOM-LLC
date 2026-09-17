@@ -11,10 +11,14 @@ export function NewArrivals() {
   const products = getProductsBySlugs(homepageNewArrivalSlugs);
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="border-y border-border bg-card py-16 md:py-24">
       <Container>
-        <SectionHeading title="New Arrivals" viewMoreLink="/new-arrivals" />
-        <Carousel slidesToShow={4} className="px-8">
+        <SectionHeading
+          title="Just in"
+          subtitle="New pieces for the next few weeks of weather, travel, and table."
+          viewMoreLink="/new-arrivals"
+        />
+        <Carousel slidesToShow={4} className="px-8" showArrows>
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

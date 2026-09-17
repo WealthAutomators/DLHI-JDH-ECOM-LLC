@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
-  --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
-  --card: #ffffff;
-  --radius: 12px;
+  --background: #f7f4ef;
+  --foreground: #2c2a26;
+  --primary: #2c2a26;
+  --primary-foreground: #f7f4ef;
+  --accent: #c4785a;
+  --accent-foreground: #f7f4ef;
+  --sea: #7a9a8a;
+  --ocean: #6b8fa3;
+  --ivory: #f3eee6;
+  --cream: #ede6da;
+  --sand: #e8dfd2;
+  --beige: #d9cbb8;
+  --stone: #cabbaa;
+  --taupe: #b7a99a;
+  --muted: #efe8dc;
+  --muted-foreground: #6f6a63;
+  --border: #e0d6c8;
+  --ring: #7a9a8a;
+  --card: #fffcf7;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -23,21 +30,37 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-sea: var(--sea);
+  --color-ocean: var(--ocean);
+  --color-ivory: var(--ivory);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-beige: var(--beige);
+  --color-stone: var(--stone);
+  --color-taupe: var(--taupe);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
-  --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-fraunces);
+  --radius-lg: 2px;
+  --radius-xl: 4px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-outfit), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 @keyframes accordion-down {
