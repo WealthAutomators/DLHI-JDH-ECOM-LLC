@@ -25,7 +25,7 @@ export default function AboutPage() {
           </div>
           <PageSection title="A store for contemporary everyday living">
             <p>
-              {company.legalName} is a lifestyle retailer based in Boca Raton, Florida. We select
+              {company.legalName} is a lifestyle retailer. We select
               products for how they actually get used — at the table, on the patio, packed for a
               weekend, or carried through an ordinary day.
             </p>

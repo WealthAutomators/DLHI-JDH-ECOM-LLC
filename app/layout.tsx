@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description,
   applicationName: company.name,
   authors: [{ name: company.legalName }],
-  keywords: ["DLHI JDH", "lifestyle", "home", "travel", "outdoor", "Boca Raton"],
+  keywords: ["DLHI JDH", "lifestyle", "home", "travel", "outdoor"],
   openGraph: {
     title,
     description,
@@ -51,14 +51,6 @@ const jsonLd = {
   name: company.legalName,
   alternateName: company.name,
   email: company.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressRegion: company.address.state,
-    postalCode: company.address.zip,
-    addressCountry: "US",
-  },
 };
 
 export default function RootLayout({

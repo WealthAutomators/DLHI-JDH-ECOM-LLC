@@ -21,9 +21,6 @@ export function SiteHeader() {
       <div className="border-b border-border/70 bg-cream/80">
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:px-6 lg:px-8">
           <p>Free shipping on orders ${FREE_SHIPPING_THRESHOLD}+</p>
-          <p className="hidden sm:block">
-            {company.address.city}, {company.address.state}
-          </p>
           <a href={`mailto:${company.email}`} className="hidden transition-colors hover:text-foreground md:inline">
             {company.email}
           </a>
