@@ -6,7 +6,7 @@ export const testimonials: Testimonial[] = [
     name: "Elena M.",
     rating: 5,
     text: "We reach for the Celadon Fluted Plate in our living room almost daily. Sturdy, easy to use, and shallow serving profile turned out to be genuinely useful.",
-    location: "Boca Raton, FL",
+    location: "Austin, TX",
   },
   {
     id: "2",
